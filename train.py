@@ -9,35 +9,19 @@ from src.data_loader import load_dataset
 from src.model import build_model
 from src.utils import save_label_encoder
 
-
-# ==========================================================
-# Dataset Path
-# ==========================================================
-
 DATA_PATH = r"D:\Internship_2\Emotion-Recognition-Speech\dataset\RAVDESS-Emotional-Speech-Audio"
 
-
-# ==========================================================
-# Load Dataset
-# ==========================================================
 
 X, y = load_dataset(DATA_PATH)
 
 print("Samples:", len(X))
 
 
-# ==========================================================
-# Encode Labels
-# ==========================================================
 
 label_encoder = LabelEncoder()
 
 y_encoded = label_encoder.fit_transform(y)
 
-
-# ==========================================================
-# Train-Test Split
-# ==========================================================
 
 X_train, X_test, y_train, y_test = train_test_split(
 
@@ -51,16 +35,7 @@ X_train, X_test, y_train, y_test = train_test_split(
 )
 
 
-# ==========================================================
-# Build Model
-# ==========================================================
-
 model = build_model(len(label_encoder.classes_))
-
-
-# ==========================================================
-# Train Model
-# ==========================================================
 
 print("\nTraining model...\n")
 
@@ -77,22 +52,14 @@ history = model.fit(
 )
 
 
-# ==========================================================
+
 # Evaluate
-# ==========================================================
 
 loss, accuracy = model.evaluate(X_test, y_test)
 
 print(f"\nTest Accuracy: {accuracy:.4f}")
 
-
-# ==========================================================
 # Save Model
-# ==========================================================
-
-# ==========================================================
-# 10. SAVE MODEL
-# ==========================================================
 
 os.makedirs("models", exist_ok=True)
 
@@ -103,9 +70,8 @@ with open("models/label_encoder.pkl", "wb") as f:
 
 print("\nModel saved successfully!")
 
-# ==========================================================
 # Save Accuracy Graph
-# ==========================================================
+
 
 plt.figure(figsize=(8,5))
 
