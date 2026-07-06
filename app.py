@@ -9,10 +9,7 @@ import pandas as pd
 from src.predict import predict_emotion
 from src.utils import load_label_encoder
 
-
-# ---------------------------------------
 # Page Configuration
-# ---------------------------------------
 
 st.set_page_config(
     page_title="Speech Emotion Recognition",
@@ -20,9 +17,8 @@ st.set_page_config(
     layout="centered"
 )
 
-# ---------------------------------------
 # Sidebar
-# ---------------------------------------
+
 
 st.sidebar.title("📌 About")
 
@@ -38,9 +34,9 @@ This application predicts the emotion present in a speech audio file using a Dee
 **Features:** 40 MFCCs
 """)
 
-# ---------------------------------------
+
 # Main Title
-# ---------------------------------------
+
 
 st.title("🎤 Speech Emotion Recognition")
 
@@ -48,24 +44,21 @@ st.write(
     "Upload a **WAV audio file** and click **Predict Emotion**."
 )
 
-# ---------------------------------------
+
 # Load Label Encoder
-# ---------------------------------------
+
 
 label_encoder = load_label_encoder("models/label_encoder.pkl")
 
-# ---------------------------------------
+
 # File Upload
-# ---------------------------------------
 
 uploaded_file = st.file_uploader(
     "Choose a WAV file",
     type=["wav"]
 )
 
-# ---------------------------------------
 # Prediction
-# ---------------------------------------
 
 if uploaded_file is not None:
 
